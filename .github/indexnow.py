@@ -68,7 +68,9 @@ def notify():
         return
     for attempt in range(12):
         try:
-            if live(KEY + ".txt").decode().strip() == KEY and urls(live("sitemap.xml")) == sorted(current):
+            if (live(KEY + ".txt").decode().strip() == KEY
+                    and hashlib.sha256(live("")).hexdigest() == current[BASE]
+                    and urls(live("sitemap.xml")) == sorted(current)):
                 break
         except (OSError, ValueError, ET.ParseError) as exc:
             print(exc)
